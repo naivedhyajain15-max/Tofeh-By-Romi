@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tofeh By Romi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #c9933a;
+    --gold-light: #e8b96a;
+    --rose: #c0706a;
+    --ivory: #fdf6ee;
+    --cream: #f5e9d8;
+    --brown: #6b3f2a;
+    --dark: #2a1810;
+    --text: #3d2514;
+    --muted: #8b6b55;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 18px; height: 18px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-dot {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.05s;
+  }
+  body:hover .cursor { background: rgba(201,147,58,0.1); }
+
+  /* Petals */
+  .petal {
+    position: fixed;
+    font-size: 1.2rem;
+    animation: petalFall linear infinite;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+  @keyframes petalFall {
+    0% { transform: translateY(-60px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(253,246,238,0.88);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 2px 24px rgba(107,63,42,0.10);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--brown);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+    background: var(--gold);
+    transform: scaleX(0); transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+  /* PAGES */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ===================== PAGE 1: HOME ===================== */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 30% 60%, #f3dfc5 0%, #fdf6ee 60%),
+                radial-gradient(ellipse at 80% 20%, #eddbb0 0%, transparent 50%);
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9933a' fill-opacity='0.05'%3E%3Cpath d='M30 0 C20 10 10 20 0 30 C10 40 20 50 30 60 C40 50 50 40 60 30 C50 20 40 10 30 0z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content {
+    text-align: center;
+    position: relative; z-index: 2;
+    animation: heroReveal 1.2s ease forwards;
+  }
+  @keyframes heroReveal {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    animation: heroReveal 1.2s 0.2s ease both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--brown);
+    margin-bottom: 0.3rem;
+    animation: heroReveal 1.2s 0.3s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .hero-by {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 2rem;
+    animation: heroReveal 1.2s 0.4s ease both;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 440px;
+    margin: 0 auto 2.8rem;
+    line-height: 1.8;
+    font-weight: 300;
+    animation: heroReveal 1.2s 0.5s ease both;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    background: var(--gold);
+    color: #fff;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: heroReveal 1.2s 0.6s ease both;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(201,147,58,0.35); }
+
+  .hero-deco {
+    position: absolute;
+    font-size: 6rem;
+    opacity: 0.06;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .hero-deco-1 { top: 10%; left: 3%; font-size: 10rem; transform: rotate(-15deg); }
+  .hero-deco-2 { bottom: 10%; right: 3%; font-size: 8rem; transform: rotate(20deg); }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--muted); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    animation: heroReveal 1s 1.2s ease both;
+  }
+  .scroll-line {
+    width: 1px; height: 45px;
+    background: linear-gradient(var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  /* Features strip */
+  .features-strip {
+    background: var(--brown);
+    padding: 1.2rem 3rem;
+    display: flex; justify-content: center; gap: 4rem;
+    flex-wrap: wrap;
+  }
+  .feat-item {
+    color: var(--cream);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .feat-item span { color: var(--gold-light); font-size: 1rem; }
+
+  /* About */
+  .about-section {
+    padding: 7rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--cream);
+    border: 1px solid rgba(201,147,58,0.2);
+    padding: 3rem;
+    position: relative;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute; top: -12px; left: -12px; right: 12px; bottom: 12px;
+    border: 1px solid var(--gold);
+    opacity: 0.4;
+    z-index: -1;
+  }
+  .about-emoji-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; text-align: center;
+  }
+  .about-emoji-item { font-size: 2.5rem; line-height: 1; }
+  .about-emoji-item p { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); margin-top: 0.4rem; text-transform: uppercase; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--brown);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+  .section-body { font-size: 0.95rem; color: var(--muted); line-height: 1.9; font-weight: 300; }
+
+  /* Testimonials */
+  .testimonials-section { background: var(--cream); padding: 6rem 3rem; }
+  .testimonials-section .section-title { text-align: center; margin-bottom: 3rem; }
+  .testimonials-track-wrap { overflow: hidden; position: relative; }
+  .testimonials-track {
+    display: flex; gap: 2rem;
+    animation: scrollTrack 25s linear infinite;
+    width: max-content;
+  }
+  .testimonials-track:hover { animation-play-state: paused; }
+  @keyframes scrollTrack {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .testi-card {
+    background: var(--ivory);
+    border: 1px solid rgba(201,147,58,0.15);
+    padding: 2rem 2.5rem;
+    width: 320px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .testi-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.15;
+    position: absolute; top: 0.5rem; left: 1rem;
+    line-height: 1;
+  }
+  .testi-text { font-size: 0.9rem; color: var(--text); line-height: 1.8; font-style: italic; margin-bottom: 1.2rem; }
+  .testi-name { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+  .testi-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.5rem; }
+
+  /* CTA Banner */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--brown) 0%, #8b4a2f 100%);
+    padding: 5rem 3rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .cta-banner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--cream);
+    font-weight: 300;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .cta-banner p { color: rgba(245,233,216,0.7); margin-bottom: 2.5rem; position: relative; }
+  .btn-outline {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    border: 1px solid var(--gold-light);
+    color: var(--gold-light);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: background 0.3s, color 0.3s;
+    position: relative;
+  }
+  .btn-outline:hover { background: var(--gold-light); color: var(--brown); }
+
+  /* ===================== PAGE 2: COLLECTIONS ===================== */
+  .collections-hero {
+    padding: 10rem 3rem 5rem;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 0%, #f0dfc5 0%, #fdf6ee 60%);
+    position: relative;
+  }
+  .collections-hero .hero-eyebrow { animation: none; }
+  .collections-grid {
+    max-width: 1200px; margin: 0 auto;
+    padding: 4rem 3rem 6rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+  }
+  .coll-card {
+    border: 1px solid rgba(201,147,58,0.15);
+    background: #fff;
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .coll-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(107,63,42,0.15); }
+  .coll-card-visual {
+    height: 240px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.6s;
+  }
+  .coll-card:hover .coll-card-visual { transform: scale(1.05); }
+  .coll-card-visual.bg1 { background: linear-gradient(135deg, #f5d5c8, #f9ebe3); }
+  .coll-card-visual.bg2 { background: linear-gradient(135deg, #d4e8c8, #eaf5e3); }
+  .coll-card-visual.bg3 { background: linear-gradient(135deg, #c8d8f5, #e3ecf9); }
+  .coll-card-visual.bg4 { background: linear-gradient(135deg, #f5e8c8, #fdf5e3); }
+  .coll-card-visual.bg5 { background: linear-gradient(135deg, #e8c8f5, #f5e3fd); }
+  .coll-card-visual.bg6 { background: linear-gradient(135deg, #f5c8c8, #fde3e3); }
+  .coll-card-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s;
+  }
+  .coll-card:hover .coll-card-visual img { transform: scale(1.05); }
+  .coll-card-tag {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--gold); color: #fff;
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+  }
+  .coll-card-body { padding: 1.8rem; }
+  .coll-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--brown);
+    margin-bottom: 0.5rem;
+  }
+  .coll-card-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; font-weight: 300; }
+  .coll-card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .coll-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+  }
+  .btn-sm {
+    padding: 0.6rem 1.5rem;
+    background: var(--brown);
+    color: var(--cream);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    cursor: none;
+    transition: background 0.3s;
+  }
+  .btn-sm:hover { background: var(--gold); }
+
+  /* Filter tabs */
+  .filter-tabs {
+    display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+    padding: 0 3rem 3rem;
+  }
+  .filter-tab {
+    padding: 0.6rem 1.8rem;
+    border: 1px solid rgba(201,147,58,0.35);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .filter-tab:hover, .filter-tab.active {
+    background: var(--gold);
+    color: #fff;
+    border-color: var(--gold);
+  }
+
+  /* ===================== PAGE 3: CONTACT ===================== */
+  .contact-page {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 70% 30%, #f0dfc5 0%, #fdf6ee 60%);
+    padding: 10rem 3rem 6rem;
+  }
+  .contact-layout {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start;
+  }
+  .contact-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--brown);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+  .contact-info h2 em { font-style: italic; color: var(--rose); }
+  .contact-info p { font-size: 0.9rem; color: var(--muted); line-height: 1.9; font-weight: 300; margin-bottom: 2.5rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .contact-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: var(--cream);
+    border: 1px solid rgba(201,147,58,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .contact-item-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+  .contact-item-value { font-size: 0.9rem; color: var(--text); }
+
+  /* Form */
+  .contact-form {
+    background: #fff;
+    border: 1px solid rgba(201,147,58,0.12);
+    padding: 3rem;
+    position: relative;
+  }
+  .contact-form::before {
+    content: '';
+    position: absolute; top: -8px; left: -8px; right: 8px; bottom: 8px;
+    border: 1px solid rgba(201,147,58,0.2);
+    z-index: -1;
+  }
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--brown);
+    margin-bottom: 0.3rem;
+  }
+  .form-subtitle { font-size: 0.82rem; color: var(--muted); margin-bottom: 2rem; }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group label {
+    display: block; font-size: 0.7rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(107,63,42,0.15);
+    background: var(--ivory);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.3s;
+    cursor: none;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: #fff;
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b6b55' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+  .btn-submit {
+    width: 100%;
+    padding: 1.1rem;
+    background: var(--brown);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: none;
+    cursor: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-submit:hover { background: var(--gold); transform: translateY(-2px); }
+
+  /* Whatsapp float */
+  .whatsapp-float {
+    position: fixed; bottom: 2rem; right: 2rem;
+    width: 52px; height: 52px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    z-index: 500;
+    cursor: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+  }
+  .whatsapp-float:hover { transform: scale(1.15); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+
+  /* Success message */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    color: var(--brown);
+  }
+  .form-success .big-emoji { font-size: 3rem; margin-bottom: 1rem; }
+  .form-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .form-success p { font-size: 0.85rem; color: var(--muted); }
+
+  /* Divider ornament */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    letter-spacing: 0.5rem;
+    opacity: 0.4;
+    margin: 1rem 0;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--dark);
+    padding: 3rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline { font-size: 0.78rem; color: rgba(245,233,216,0.4); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 2rem; }
+  .footer-socials { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
+  .footer-socials a {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(201,147,58,0.3);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 1rem;
+    transition: border-color 0.3s, background 0.3s;
+    cursor: none;
+    color: var(--cream);
+  }
+  .footer-socials a:hover { border-color: var(--gold); background: rgba(201,147,58,0.15); }
+  .footer-copy { font-size: 0.72rem; color: rgba(245,233,216,0.2); letter-spacing: 0.08em; }
+
+  /* Animations on scroll */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .nav-links a { font-size: 0.75rem; }
+    .about-section { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .features-strip { gap: 1.5rem; padding: 1rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .collections-grid { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<div id="petals"></div>
+
+<nav id="navbar">
+  <a class="nav-logo" href="#" onclick="showPage('home')">Tofeh <span>By Romi</span></a>
+  <ul class="nav-links">
+    <li><a href="#" class="active" id="nav-home" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" id="nav-collections" onclick="showPage('collections')">Collections</a></li>
+    <li><a href="#" id="nav-contact" onclick="showPage('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<a class="whatsapp-float" href="https://wa.me/919214923173" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-deco hero-deco-1">✿</div>
+    <div class="hero-deco hero-deco-2">❧</div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">✦ Handcrafted with love ✦</p>
+      <h1 class="hero-title">Tofeh<br><em>By Romi</em></h1>
+      <p class="hero-by">~ Gifting, Reimagined ~</p>
+      <p class="hero-sub">Exquisite malas, curated hampers & bespoke gifts crafted to make every occasion unforgettable.</p>
+      <a class="btn-primary" href="#" onclick="showPage('collections')">Explore Collections</a>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <div class="features-strip">
+    <div class="feat-item"><span>🌸</span> Handcrafted Malas</div>
+    <div class="feat-item"><span>🎁</span> Curated Hampers</div>
+    <div class="feat-item"><span>✉️</span> Pan-India Delivery</div>
+    <div class="feat-item"><span>💌</span> Custom Orders</div>
+    <div class="feat-item"><span>🌿</span> Eco-Friendly Packaging</div>
+  </div>
+
+  <section class="about-section">
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <div class="about-emoji-grid">
+          <div class="about-emoji-item">🪷<p>Floral Malas</p></div>
+          <div class="about-emoji-item">🎀<p>Gift Hampers</p></div>
+          <div class="about-emoji-item">💐<p>Wedding Gifts</p></div>
+          <div class="about-emoji-item">🪔<p>Festival Sets</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="section-label">✦ Our Story</p>
+      <h2 class="section-title">Born from love,<br>crafted with <em>tradition</em></h2>
+      <div class="ornament">✦ · ✦</div>
+      <p class="section-body">
+        Tofeh By Romi is a handcrafted gifting studio where every piece carries a story. We blend the timeless beauty of Indian traditions — from delicate bead malas to lush floral garlands — with the art of modern gifting.<br><br>
+        Whether it's a wedding celebration, festive occasion, or a heartfelt gesture, we create gifts that are felt, not just seen.
+      </p>
+    </div>
+  </section>
+
+  <section class="testimonials-section">
+    <p class="section-label" style="text-align:center">✦ Kind Words</p>
+    <h2 class="section-title">What our <em>gifters</em> say</h2>
+    <div class="testimonials-track-wrap">
+      <div class="testimonials-track" id="testiTrack"></div>
+    </div>
+  </section>
+
+  <div class="cta-banner reveal">
+    <h2>Make someone <em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-light)">smile</em> today</h2>
+    <p>From quick gifts to grand gestures — we have something for every moment.</p>
+    <a class="btn-outline" href="#" onclick="showPage('contact')">Get in Touch</a>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Tofeh <span>By Romi</span></div>
+    <p class="footer-tagline">Gifting, Reimagined</p>
+    <div class="footer-socials">
+      <a href="#" title="Instagram">📸</a>
+      <a href="#" title="Pinterest">📌</a>
+      <a href="https://wa.me/919214923173" title="WhatsApp">💬</a>
+    </div>
+    <p class="footer-copy">© 2025 Tofeh By Romi. All rights reserved.</p>
+  </footer>
+</div>
+
+<div class="page" id="page-collections">
+  <div class="collections-hero">
+    <p class="hero-eyebrow">✦ Our Offerings ✦</p>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,6vw,5rem);margin-bottom:1rem">Our <em>Collections</em></h1>
+    <p style="color:var(--muted);max-width:480px;margin:0 auto;font-size:0.95rem;font-weight:300;line-height:1.8">Every item is handpicked and lovingly curated — from our signature malas to bespoke hampers for every occasion.</p>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="filterCards('all', this)">All</button>
+    <button class="filter-tab" onclick="filterCards('mala', this)">Malas</button>
+    <button class="filter-tab" onclick="filterCards('hamper', this)">Hampers</button>
+    <button class="filter-tab" onclick="filterCards('custom', this)">Custom</button>
+  </div>
+
+  <div class="collections-grid" id="collectionsGrid"></div>
+
+  <footer>
+    <div class="footer-logo">Tofeh <span>By Romi</span></div>
+    <p class="footer-tagline">Gifting, Reimagined</p>
+    <div class="footer-socials">
+      <a href="#">📸</a><a href="#">📌</a><a href="https://wa.me/919214923173">💬</a>
+    </div>
+    <p class="footer-copy">© 2025 Tofeh By Romi. All rights reserved.</p>
+  </footer>
+</div>
+
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <p class="section-label">✦ Say Hello</p>
+        <h2>Let's create something <em>beautiful</em> together</h2>
+        <p>Have a special occasion in mind? Want to customize a hamper or order malas in bulk? We'd love to hear from you.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-value">Ajmer, Rajasthan, India</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💬</div>
+            <div>
+              <div class="contact-item-label">WhatsApp</div>
+              <div class="contact-item-value">+91 92149 23173</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📸</div>
+            <div>
+              <div class="contact-item-label">Instagram</div>
+              <div class="contact-item-value">@tofehbyromi</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⏰</div>
+            <div>
+              <div class="contact-item-label">Order Lead Time</div>
+              <div class="contact-item-value">5–6 days (bulk orders: 4+ days)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div id="formContent">
+          <h3 class="form-title">Send an Enquiry</h3>
+          <p class="form-subtitle">We reply within 24 hours ✦</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Priya Sharma" id="f-name"/>
+            </div>
+            <div class="form-group">
+              <label>Phone / WhatsApp</label>
+              <input type="tel" placeholder="+91 92149 23173" id="f-phone"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Occasion</label>
+            <select id="f-occasion">
+              <option value="">Select occasion...</option>
+              <option>Wedding / Sangeet</option>
+              <option>Birthday</option>
+              <option>Festival (Diwali / Eid / Holi)</option>
+              <option>Corporate Gifting</option>
+              <option>Baby Shower</option>
+              <option>Anniversary</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>What are you looking for?</label>
+            <select id="f-type">
+              <option value="">Select type...</option>
+              <option>Floral / Bead Mala</option>
+              <option>Gift Hamper</option>
+              <option>Custom Bundle</option>
+              <option>Bulk Order</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Budget Range</label>
+            <select id="f-budget">
+              <option value="">Select budget...</option>
+              <option>Under ₹500</option>
+              <option>₹500 – ₹1,500</option>
+              <option>₹1,500 – ₹5,000</option>
+              <option>₹5,000+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message (optional)</label>
+            <textarea placeholder="Tell us more — quantity, theme, special requests..." id="f-msg"></textarea>
+          </div>
+          <button class="btn-submit" onclick="submitForm()">Send Enquiry ✦</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="big-emoji">🌸</div>
+          <h3>Thank you!</h3>
+          <p>We've received your enquiry and will get back to you within 24 hours.</p>
+          <br>
+          <p style="font-size:0.78rem;color:var(--gold)">Tofeh By Romi ✦</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Tofeh <span>By Romi</span></div>
+    <p class="footer-tagline">Gifting, Reimagined</p>
+    <div class="footer-socials">
+      <a href="#">📸</a><a href="#">📌</a><a href="https://wa.me/919214923173">💬</a>
+    </div>
+    <p class="footer-copy">© 2025 Tofeh By Romi. All rights reserved.</p>
+  </footer>
+</div>
+
+<script>
+  // ─── Cursor ───
+  const cursor = document.getElementById('cursor');
+  const dot = document.getElementById('cursorDot');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    dot.style.left = e.clientX + 'px';
+    dot.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a,button,.filter-tab,.coll-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1.8)';
+      cursor.style.background = 'rgba(201,147,58,0.15)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      cursor.style.background = 'transparent';
+    });
+  });
+
+  // ─── Petals ───
+  const petalEmojis = ['🌸','🌺','🌼','✿','❀','🌷'];
+  const petalContainer = document.getElementById('petals');
+  for(let i=0;i<12;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (8 + Math.random()*10) + 's';
+    p.style.animationDelay = (Math.random()*10) + 's';
+    p.style.fontSize = (0.8 + Math.random()*1.2) + 'rem';
+    petalContainer.appendChild(p);
+  }
+
+  // ─── Navbar scroll ───
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ─── Page switching ───
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.getElementById('nav-' + name).classList.add('active');
+    window.scrollTo(0,0);
+    if(name === 'collections') renderCollections();
+    observeReveals();
+  }
+
+  // ─── Testimonials ───
+  const testimonials = [
+    { name: 'Ananya R.', stars: 5, text: 'The mala was absolutely divine — so fresh and beautifully arranged. My family was in awe at the puja!' },
+    { name: 'Megha K.', stars: 5, text: 'Ordered a Diwali hamper and it was the most stunning gift I ever gave. Everyone asked where I got it!' },
+    { name: 'Priya S.', stars: 5, text: 'Romi customised a hamper for my best friend\'s baby shower. The packaging, the care — just perfect.' },
+    { name: 'Sunita T.', stars: 5, text: 'I ordered bulk malas for my daughter\'s wedding. Everything arrived on time, fresh and gorgeous. 10/10!' },
+    { name: 'Kavita M.', stars: 5, text: 'Such a unique gifting studio. The bead mala I ordered was handcrafted with so much love and detail.' },
+    { name: 'Ritika J.', stars: 5, text: 'Tofeh By Romi has become my go-to for every festival gift. Never disappoints!' },
+  ];
+  const track = document.getElementById('testiTrack');
+  const allTestis = [...testimonials, ...testimonials];
+  allTestis.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'testi-card';
+    card.innerHTML = `<div class="testi-stars">${'★'.repeat(t.stars)}</div><p class="testi-text">${t.text}</p><div class="testi-name">${t.name}</div>`;
+    track.appendChild(card);
+  });
+
+  // ─── Collections ───
+  const products = [
+    { id:1, cat:'hamper', img:'resin bowl.jpg', bg:'bg1', tag:'Bestseller', title:'Resin Silver Bowl', desc:'Hand-finished silver leaf bowl on a blush resin pedestal — a timeless centrepiece.' },
+    { id:2, cat:'hamper', img:'silver plate.jpg', bg:'bg4', tag:'Festival', title:'Silver Dry Fruit', desc:'Ornate silver-plated decorative plates in plush velvet keepsake boxes.' },
+    { id:3, cat:'custom', img:'crystal lotus (2).jpg', bg:'bg6', tag:'Puja Special', title:'Crystal Lotus Diya', desc:'Rose quartz lotus blooms boxed in maroon velvet — perfect wedding & puja returns.' },
+    { id:4, cat:'mala', img:'golden bells.jpg', bg:'bg4', tag:'New', title:'Golden Bell Ghunghroo Rattles', desc:'Glistening gold bells nestled with ivory blooms and silk ribbon for festive décor.' },
+    { id:5, cat:'hamper', img:'velvet chowki.jpg', bg:'bg2', tag:'Festive Decor', title:'Velvet Fabric Chowki / Bajot', desc:'Exquisitely decorated velvet platforms accented with fine gold line patterns and traditional hanging bead trims.' },
+    { id:6, cat:'mala', img:'swagat malla.jpeg', bg:'bg5', tag:'Custom', title:'Swagat Mala', desc:'Tell us the occasion, we\'ll curate a one-of-a-kind gift just for them.' },
+    { id:7, cat:'custom', img:'shrifal.jpeg', bg:'bg1', tag:'Puja Special', title:'Marigold Puja Mala', desc:'Fresh marigold garlands for daily puja, festive décor & temple offerings.' },
+    { id:8, cat:'platter', img:'ringPlatter.jpeg', bg:'bg6', tag:'Birthday', title:'Engagement Ring Platter', desc:'Customised gift box with sweets, candles, blooms & a handwritten note.' },
+    { id:9, cat:'platter', img:'batisiPlatter.jpeg', bg:'bg3', tag:'Bulk', title:'Batisi Platter', desc:'Branded gifting for events, conferences & employee appreciation days.' },
+    { id:10, cat:'platter', img:'mehndiPlatter.jpeg', bg:'bg3', tag:'Bulk', title:'Mehndi Platter', desc:'Branded gifting for events, conferences & employee appreciation days.' },
+    { id:11, cat:'platter', img:'ringplatter2.jpeg', bg:'bg3', tag:'Bulk', title:'Ring Platter', desc:'Branded gifting for events, conferences & employee appreciation days.' },
+    { id:12, cat:'platter', img:'mandirCartPlatter.jpeg', bg:'bg3', tag:'Bulk', title:'Mandir Card Platter', desc:'Branded gifting for events, conferences & employee appreciation days.' },
+    { id:13, cat:'mala', img:'bestseller.jpeg', bg:'bg3', tag:'Bulk', title:'Personalised Mala', desc:'Branded gifting for events, conferences & employee appreciation days.' },
+    { id:14, cat:'mala', img:'bestseller2.jpeg', bg:'bg3', tag:'Bulk', title:'Barat Mala', desc:'Branded gifting for events, conferences & employee appreciation days.' },
+  ];
+
+  let activeFilter = 'all';
+  function renderCollections() {
+    const grid = document.getElementById('collectionsGrid');
+    if(!grid) return;
+    grid.innerHTML = '';
+    const filtered = activeFilter === 'all' ? products : products.filter(p => p.cat === activeFilter);
+    filtered.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = 'coll-card';
+      card.style.animationDelay = (i * 0.08) + 's';
+      card.innerHTML = `
+        <div class="coll-card-visual ${p.bg}">
+          ${p.img ? `<img src="${p.img}" alt="${p.title}" loading="lazy"/>` : `<span>${p.emoji}</span>`}
+          <div class="coll-card-tag">${p.tag}</div>
+        </div>
+        <div class="coll-card-body">
+          <h3 class="coll-card-title">${p.title}</h3>
+          <p class="coll-card-desc">${p.desc}</p>
+          <div class="coll-card-footer">
+            <span class="coll-price">${p.price}</span>
+            <button class="btn-sm" onclick="showPage('contact')">Enquire Now</button>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  function filterCards(cat, btn) {
+    activeFilter = cat;
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    renderCollections();
+  }
+
+  // ─── Form Submit ───
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    if(!name || !phone) { alert('Please fill in your name and phone number.'); return; }
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // ─── Scroll reveal ───
+  function observeReveals() {
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    reveals.forEach(r => obs.observe(r));
+  }
+  observeReveals();
+</script>
+</body>
+</html>
